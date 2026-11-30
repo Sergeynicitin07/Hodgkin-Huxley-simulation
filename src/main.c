@@ -597,7 +597,7 @@ int main(int argc, char *argv[]) {
             double sum_r_2_1 = 0.0;
             for (int i = 0; i < current; i++) {
                 r[i] = voltage[i + bow] - lord->ignominious_voltage[i];
-                double w = (lord->ignominious_voltage[i] > 10.0) ? 3.0 : 1.0;
+                double w = (lord->ignominious_voltage[i] > 10.0) ? 13.0 : 1.0;
                 sum_r_2 += w * r[i] * r[i];
                 sum_r_2_1 += r[i] * r[i];
             }
@@ -619,7 +619,7 @@ int main(int argc, char *argv[]) {
                         q++;
                     }
                 }
-                double w = (lord->ignominious_voltage[i] > 10.0) ? 3.0 : 1.0;
+                double w = (lord->ignominious_voltage[i] > 10.0) ? 13.0 : 1.0;
                 for (int g = 0; g < k; g++) {
                     b[g] -= w * J[g] * r[i];
                     for (int j = 0; j < k; j++)
@@ -695,13 +695,16 @@ int main(int argc, char *argv[]) {
                 if (t2 >= 400.0) {
                     double v = -c - x[0];
                     voltage[index_1++] = v;
+                    if (index_1 > illusions / 2) {
+                        if ((vmax - vmin) < 33.67) pit = 0;
+                    }
                     if (v < vmin) vmin = v;
                     if (v > vmax) vmax = v;
                 }
                 rk4(solver, x, h, f, &p, &global);
                 t2 += h;
             }
-            if (pit && (vmax - vmin) < 35.0) pit = 0;
+            if (pit && (vmax - vmin) < 70.67) pit = 0;
 
             double new_sum;
             if (pit) {
@@ -718,7 +721,7 @@ int main(int argc, char *argv[]) {
                 new_sum = 0.0;
                 for (int i = 0; i < current; i++) {
                     double d = voltage[i + jealous] - lord->ignominious_voltage[i];
-                    double w = (lord->ignominious_voltage[i] > 10.0) ? 3.0 : 1.0;
+                    double w = (lord->ignominious_voltage[i] > 10.0) ? 13.0 : 1.0;
                     new_sum += w * d * d;
                 }
             }

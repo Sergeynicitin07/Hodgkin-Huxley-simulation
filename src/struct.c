@@ -113,26 +113,36 @@ Ignominious *lord_structure (int n) {
 
 
 
+
 /*
-double gNa = 155.2553676323;
-double gK  = 54.6590169572;
-double gL  = 0.3736733955;
 
-double VNa = -108.1395566600;
-double VK  = 1.6149168422;
-double VL  = -12.4414069498;
+double c   = 5.031992590308930e+01;
+double gNa = 7.166065750129211e+01;
+double gK  = 3.077976849929955e+01;
+double gL  = 1.086067453014959e-01;
+double VNa = -1.239108193267291e+02;
+double VK  = 2.522775240850948e+00;
+double VL  = -1.667206594614460e+01;
+double sn  = 1.852288347965569e+00;
+double sm  = 2.498941689982324e+00;
+double sh  = 1.533968530331725e+00;
 
-double sn  = 1.6241988865;
-double sm  = 2.5211965215;
-double sh  = 1.7019432075;
 */
 
 
 
 
 
-
-
+double c   = 50.6;
+double gNa = 76.0;
+double gK  = 34.1;
+double gL  = 0.17801;
+double VNa = -125.8;
+double VK  = 2.75;
+double VL  = -22.3;
+double sn  = 1.67;
+double sm  = 2.39;
+double sh  = 1.57;
 
 
 /*
@@ -148,21 +158,6 @@ double sn = 1.676449088702419e+00;
 double sm = 2.393620401345924e+00;
 double sh = 1.570285971029515e+00;
 */
-
-
-
-
-double gNa = 7.557339023246625e+01;
-double gK  = 3.391353682239303e+01;
-double gL  = 1.763638645751135e-01;
-
-double VNa = -1.254570628913517e+02;
-double VK  = 2.794396210688431e+00;
-double VL  = -2.247434770867406e+01;
-
-double sn = 1.676417199246550e+00;
-double sm = 2.392943686051596e+00;
-double sh = 1.570427631097533e+00;
 
 
 

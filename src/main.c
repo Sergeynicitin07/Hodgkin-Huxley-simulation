@@ -123,8 +123,7 @@ void the_death_from_above(
 
 
 
-int solve_10x10(double A[10][10], double b[10], double delta[10]) {
-
+int solve_pile(int t, double A[10][10], double b[10], double delta[10]){
 
     double L[10][10] = {{0.0}};
     double y[10] = {0.0};
@@ -134,7 +133,7 @@ int solve_10x10(double A[10][10], double b[10], double delta[10]) {
 
 
 
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < t; i++) {
 
         for (int j = 0; j <= i; j++) {
 
@@ -158,7 +157,7 @@ int solve_10x10(double A[10][10], double b[10], double delta[10]) {
     }
 
 
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < t; i++) {
 
         double sum = b[i];
 
@@ -171,7 +170,7 @@ int solve_10x10(double A[10][10], double b[10], double delta[10]) {
     }
 
 
-    for (int i = 9; i >= 0; i--) {
+    for (int i = t - 1; i >= 0; i--) {
 
 
 
@@ -180,7 +179,7 @@ int solve_10x10(double A[10][10], double b[10], double delta[10]) {
         double sum = y[i];
 
 
-        for (int j = i + 1; j < 10; j++) {
+        for (int j = i + 1; j < t; j++) {
             sum -= L[j][i] * delta[j];
         }
 
@@ -204,6 +203,11 @@ int main(int argc, char *argv[]) {
     Ignominious *lord = lord_structure(independence);
 
 
+
+
+
+
+
     int n = 4;
     clock_t start = clock();
     double time_limit = 2.0;
@@ -219,11 +223,11 @@ int main(int argc, char *argv[]) {
     solver->Rtol[3] = 1e-15;
 
 
-    int gift = 130;
+    int gift = 7;
     Params p;
     p.ladder = 0;
 
-    double h = 1e-3;
+    double h = 0.008;
     double t = 0.0;
     double t_end = 1000.0;
     char method[20] = "rk4";
@@ -234,8 +238,8 @@ int main(int argc, char *argv[]) {
         use_calculus = atoi(argv[1]); // 1 = calculus режим
     double hk = 1e-1;
     double tol = 1e-1;
-    int dim = 4;
-    double c = 5.050330493860655e+01;
+    int dim  = 4;
+    double c  = 5.050330493860655e+01;
 
     double as = 1e-10;
     if (use_calculus == 1 || use_calculus == 0) {
@@ -262,7 +266,6 @@ int main(int argc, char *argv[]) {
         (p.not_today[i] = i);
     }
     if (use_calculus == 2) {
-        /*
 
         p.not_today_count = 0;
 
@@ -271,31 +274,40 @@ int main(int argc, char *argv[]) {
 
             if (strcmp(argv[arg], "c") == 0) {
                 p.not_today[p.not_today_count++] = 0;
-            } else if (strcmp(argv[arg], "gNa") == 0) {
+            }
+            else if (strcmp(argv[arg], "gNa") == 0) {
                 p.not_today[p.not_today_count++] = 1;
                 count_N_T++;
-            } else if (strcmp(argv[arg], "gK") == 0) {
+            }
+            else if (strcmp(argv[arg], "gK") == 0) {
                 p.not_today[p.not_today_count++] = 2;
                 count_N_T++;
-            } else if (strcmp(argv[arg], "gL") == 0) {
+            }
+            else if (strcmp(argv[arg], "gL") == 0) {
                 p.not_today[p.not_today_count++] = 3;
                 count_N_T++;
-            } else if (strcmp(argv[arg], "VNa") == 0) {
+            }
+            else if (strcmp(argv[arg], "VNa") == 0) {
                 p.not_today[p.not_today_count++] = 4;
                 count_N_T++;
-            } else if (strcmp(argv[arg], "VK") == 0) {
+            }
+            else if (strcmp(argv[arg], "VK") == 0) {
                 p.not_today[p.not_today_count++] = 5;
                 count_N_T++;
-            } else if (strcmp(argv[arg], "VL") == 0) {
+            }
+            else if (strcmp(argv[arg], "VL") == 0) {
                 p.not_today[p.not_today_count++] = 6;
                 count_N_T++;
-            } else if (strcmp(argv[arg], "sn") == 0) {
+            }
+            else if (strcmp(argv[arg], "sn") == 0) {
                 p.not_today[p.not_today_count++] = 7;
                 count_N_T++;
-            } else if (strcmp(argv[arg], "sm") == 0) {
+            }
+            else if (strcmp(argv[arg], "sm") == 0) {
                 p.not_today[p.not_today_count++] = 8;
                 count_N_T++;
-            } else if (strcmp(argv[arg], "sh") == 0) {
+            }
+            else if (strcmp(argv[arg], "sh") == 0) {
                 p.not_today[p.not_today_count++] = 9;
                 count_N_T++;
             }
@@ -310,9 +322,9 @@ int main(int argc, char *argv[]) {
         }
 
         dim = 4 + count_N_T * 4;
-    }*/
+    }
 
-
+    /*
     if (argc > 2)
         c = atof(argv[2]);
 
@@ -394,7 +406,7 @@ int main(int argc, char *argv[]) {
     }
 
     dim = 4 + count_N_T * 4;
-}
+}*/
 
     Solver *solver_sens = solver_unit(dim);
 
@@ -424,6 +436,8 @@ int main(int argc, char *argv[]) {
     double x2[44] = {0.0};
 
 
+
+
     if (use_calculus == 1) {
         Test_slop *r = malloc(sizeof(Test_slop));
         Neural_data *j = malloc(sizeof(Neural_data));
@@ -432,7 +446,7 @@ int main(int argc, char *argv[]) {
 
         free(r);
         free(j);
-    } else if (use_calculus == 0) {
+    } else if (use_calculus == 0){
         tol = 1e-14;
         double h_long = h;
         while (t < t_end) {
@@ -440,54 +454,56 @@ int main(int argc, char *argv[]) {
             printf("%.15le %.15le %.15le %.15le %.15le\n",
                    t, -77.5 - x[0], x[1], x[2], x[3]);
             if (strcmp(method, "rk4") == 0) {
-                rk4(solver, x, h, f, &p, &global);
+                rk4 (solver, x, h, f, &p, &global);
                 t += h;
-            } else if (strcmp(method, "dp") == 0) {
-                h_long = Dormand_Prince(solver, x, h_long, f, &p, as, &global);
+            }
+            else if (strcmp(method, "dp") == 0) {
+                h_long = Dormand_Prince (solver, x, h_long, f, &p, as, &global);
                 t += h_long;
-            } else if (strcmp(method, "mid") == 0) {
-                midpoint(solver, x, h, f, &p, &global);
+            }
+            else if (strcmp(method, "mid") == 0) {
+                midpoint (solver, x, h, f, &p, &global);
                 t += h;
-            } else {
+            }
+            else {
                 return 1;
             }
         }
-    } else if (use_calculus == 2) {
-        h = 0.008;
-        justice(lord);
+    } else if (use_calculus == 2){
 
+
+        justice(lord);
         FILE *experiment = fopen("experiment.txt", "w");
+
         if (experiment == NULL) {
             printf("That resource must be mobilized.\n");
             return 1;
         }
+
         for (int i = 0; i < lord->n; i++) {
             fprintf(experiment, "%15le %15le\n",
                     lord->ignominious_time[i],
                     lord->ignominious_voltage[i]);
         }
+
         fclose(experiment);
 
+        double h_long = h;
         int diam = (dim - 4) / 4;
+
+        int step = (int)(0.008 / h);
         int data_count = lord->n;
-        int there_are_not_even_two_hundred = 45000;
-        if (there_are_not_even_two_hundred > data_count)
-            there_are_not_even_two_hundred = data_count;
-        int wire = 2500;
-        int i_ve_counted = there_are_not_even_two_hundred + wire;
 
-        double *voltage = malloc(i_ve_counted * sizeof(double));
-        double *good_times = malloc(diam * i_ve_counted * sizeof(double));
-        double *r = malloc(there_are_not_even_two_hundred * sizeof(double));
+
+        double *good_times = malloc(diam * data_count * sizeof(double));
+        double *r = malloc(data_count * sizeof(double));
         double delta[10];
-        double lambda = 1e-2;
-
-
+        double alpha = 0.001;
 
         FILE *rk4_0 = fopen("rk4_0.txt", "w");
         p.ladder = 0;
         p.Iext = -5.0;
-        double t2 = -1.0;
+        double t2 = -0.31;
         x[0] = 0.0;
         x[1] = 0.042;
         x[2] = 0.608;
@@ -504,53 +520,57 @@ int main(int argc, char *argv[]) {
         if (rk4_0 != NULL)
             fclose(rk4_0);
 
-        int exp_top = 0;
-        for (int i = 1; i < 5000; i++) {
-            if (lord->ignominious_voltage[i] > 10.0 &&
-                lord->ignominious_voltage[i] >= lord->ignominious_voltage[i - 1] &&
-                lord->ignominious_voltage[i] >= lord->ignominious_voltage[i + 1]) {
-                exp_top = i;
-                break;
-            }
-        }
 
-        p.ladder = 0;
-        p.Iext = -5.0;
-        t2 = -1.0;
+
         x[0] = 0.0;
         x[1] = 0.042;
         x[2] = 0.608;
         x[3] = 0.6;
 
+        int talon = 0;
+        p.ladder = 0;
+        p.Iext = -5.0;
+        t2 = -0.31;
+        int count = 0;
+        int index = 0;
+
+        while (t2 <= 880.0) {
+
+            if (count % step == 0 && t2 >= 400.0) {
+
+                if (index >= data_count)
+                    break;
 
 
+
+                r[index] = -c - x[0]
+                           - lord->ignominious_voltage[index];
+
+                index++;
+            }
+
+
+            p.Iext = -5.0;
+            rk4(solver, x, h, f, &p, &global);
+
+            t2 += h;
+            count++;
+        }
+        double sum_r_2 = 0.0;
+
+        for (int i = 0; i < index; i++)
+            sum_r_2 += r[i] * r[i];
+
+        printf("sum_r_2 = %.15le\n", sum_r_2);
+        printf("Root Mean Square Error  = %.15le\n", sqrt(sum_r_2 / index));
         for (int iteration = 0; iteration < gift; iteration++) {
-            int current = 2800;
-            if (iteration < 25) {
-                current = 2800;
-            } else if (iteration < 55) {
-                current = 5500;
-            } else if (iteration < 90) {
-                current = 12000;
-
-            } else if (iteration < 110) {
-            current = 13000;
-            }
-            else {
-                current = there_are_not_even_two_hundred;
-            }
+            p.ladder = 1;
+            x1[0] = 0.0;
+            x1[1] = 0.042;
+            x1[2] = 0.608;
+            x1[3] = 0.6;
 
 
-            if (iteration == 25 || iteration == 55 || iteration == 90 || iteration == 110) {
-                lambda = 1e-2;
-            }
-
-
-
-
-
-
-            int illusions = current + wire;
 
             for (int i = 0; i < 44; i++)
                 x2[i] = 0.0;
@@ -560,243 +580,144 @@ int main(int argc, char *argv[]) {
             x2[2] = 0.608;
             x2[3] = 0.6;
 
-            p.ladder = 1;
-            p.Iext = -5.0;
-            t2 = -1.0;
-            int index = 0;
+            t2 = -0.31;
+            count = 0;
+            index = 0;
 
-            while (index < illusions) {
-                if (t2 >= 400.0) {
-                    voltage[index] = -c - x2[0];
+            while (t2 <= 430.0) {
+
+                if (count % step == 0 && t2 >= 400.0) {
+
+                    if (index >= data_count)
+                        break;
+
                     int q = 0;
+
                     for (int a = 0; a < p.not_today_count; a++) {
+
                         if (p.not_today[a] == 0)
                             continue;
-                        good_times[q * i_ve_counted + index] = x2[4 + q * 4];
+
+                        good_times[q * data_count + index] =
+                                x2[4 + q * 4];
+
                         q++;
                     }
+
+                    r[index] = -c - x2[0]
+                               - lord->ignominious_voltage[index];
+
                     index++;
                 }
+
+                p.Iext = -5.0;
                 rk4(solver_sens, x2, h, f, &p, &global);
+
                 t2 += h;
+                count++;
             }
-
-            // совершим выравнивае первого пика модели
-            int mod_top = exp_top;
-            for (int i = exp_top + 1; i < exp_top + wire - 1; i++) {
-                if (voltage[i] > -10.0 && voltage[i] >= voltage[i - 1] && voltage[i] >= voltage[i + 1]) {
-                    mod_top = i;
-                    break;
-                }
-            }
-            int bow = mod_top - exp_top;
-
-
-
-            double sum_r_2 = 0.0;
-            double sum_r_2_1 = 0.0;
-            for (int i = 0; i < current; i++) {
-                r[i] = voltage[i + bow] - lord->ignominious_voltage[i];
-                double w = (lord->ignominious_voltage[i] > 10.0) ? 13.0 : 1.0;
-                sum_r_2 += w * r[i] * r[i];
-                sum_r_2_1 += r[i] * r[i];
-            }
-            printf("iteration %d\tRoot Mean Square Error = %.15le\tsum_r_2 = %.15le\tlambda = %.15le\n",
-                   iteration, sqrt(sum_r_2_1 / current), sum_r_2, lambda);
 
             int k = p.not_today_count;
+
             double A[10][10] = {{0.0}};
             double b[10] = {0.0};
             double J[10];
 
-            for (int i = 0; i < current; i++) {
+            for (int i = 0; i < index; i++) {
+
                 int q = 0;
+
                 for (int a = 0; a < k; a++) {
+
                     if (p.not_today[a] == 0) {
                         J[a] = -1.0;
-                    } else {
-                        J[a] = -good_times[q * i_ve_counted + (i + bow)];
+                    }
+                    else {
+                        J[a] = -good_times[q * data_count + i];
                         q++;
                     }
                 }
-                double w = (lord->ignominious_voltage[i] > 10.0) ? 13.0 : 1.0;
+
                 for (int g = 0; g < k; g++) {
+                    double w = (lord->ignominious_voltage[i] > 10.0) ? 99.0 : 1.0;
                     b[g] -= w * J[g] * r[i];
+
                     for (int j = 0; j < k; j++)
                         A[g][j] += w * J[g] * J[j];
                 }
             }
 
-            for (int q = 0; q < k; q++)
-                A[q][q] += lambda * (A[q][q] + 1.0);
-            for (int q = k; q < 10; q++)
-                A[q][q] = 1.0;
+
+            sum_r_2 = 0.0;
+
+            for (int i = 0; i < index; i++)
+                sum_r_2 += r[i] * r[i];
+
+            printf("%d: sum_r_2 = %.15le\n", iteration, sum_r_2);
+            printf("Root Mean Square Error  = %.15le\n", sqrt(sum_r_2 / index));
+
+            solve_pile(k, A, b, delta);
 
 
-
-            if (!solve_10x10(A, b, delta)) {
-                lambda *= 1e+1;
-                continue;
-            }
-
-
-            double old_c = c, old_gNa = gNa, old_gK = gK, old_gL = gL;
-            double old_VNa = VNa, old_VK = VK, old_VL = VL;
-            double old_sn = sn, old_sm = sm, old_sh = sh;
 
             for (int i = 0; i < p.not_today_count; i++) {
+
                 switch (p.not_today[i]) {
+
                     case 0:
-                        c += delta[i];
+                        c += alpha * delta[i];
+                        printf("%d: c = %.15le\n", iteration, c);
                         break;
+
                     case 1:
-                        gNa += delta[i];
+                        gNa += alpha * delta[i];
+                        printf("%d: gNa = %.15le\n", iteration, gNa);
                         break;
+
                     case 2:
-                        gK += delta[i];
+                        gK += alpha * delta[i];
+                        printf("%d: gK = %.15le\n", iteration, gK);
                         break;
+
                     case 3:
-                        gL += delta[i];
+                        gL += alpha * delta[i];
+                        printf("%d: gL = %.15le\n", iteration, gL);
                         break;
+
                     case 4:
-                        VNa += delta[i];
+                        VNa += alpha * delta[i];
+                        printf("%d: VNa = %.15le\n", iteration, VNa);
                         break;
+
                     case 5:
-                        VK += delta[i];
+                        VK += alpha * delta[i];
+                        printf("%d: VK = %.15le\n", iteration, VK);
                         break;
+
                     case 6:
-                        VL += delta[i];
+                        VL += alpha * delta[i];
+                        printf("%d: VL = %.15le\n", iteration, VL);
                         break;
+
                     case 7:
-                        sn += delta[i];
+                        sn += alpha * delta[i];
+                        printf("%d: sn = %.15le\n", iteration, sn);
                         break;
+
                     case 8:
-                        sm += delta[i];
+                        sm += alpha * delta[i];
+                        printf("%d: sm = %.15le\n", iteration, sm);
                         break;
+
                     case 9:
-                        sh += delta[i];
+                        sh += alpha * delta[i];
+                        printf("%d: sh = %.15le\n", iteration, sh);
                         break;
                 }
             }
 
 
-            p.ladder = 0;
-            x[0] = 0.0;
-            x[1] = 0.042;
-            x[2] = 0.608;
-            x[3] = 0.6;
-            t2 = -1.0;
-            int index_1 = 0;
-            int pit = 1;
-
-
-            double vmin = 1e9, vmax = -1e9;
-            while (index_1 < illusions) {
-                if (t2 >= 400.0) {
-                    double v = -c - x[0];
-                    voltage[index_1++] = v;
-                    if (index_1 > illusions / 2) {
-                        if ((vmax - vmin) < 33.67) pit = 0;
-                    }
-                    if (v < vmin) vmin = v;
-                    if (v > vmax) vmax = v;
-                }
-                rk4(solver, x, h, f, &p, &global);
-                t2 += h;
-            }
-            if (pit && (vmax - vmin) < 70.67) pit = 0;
-
-            double new_sum;
-            if (pit) {
-                int hound = exp_top;
-                for (int i = exp_top + 1; i < exp_top + wire - 1; i++) {
-                    if (voltage[i] > -10.0 && voltage[i] >= voltage[i - 1] && voltage[i] >= voltage[i + 1]) {
-                        hound = i;
-                        break;
-                    }
-                }
-                int jealous = hound - exp_top;
-
-
-                new_sum = 0.0;
-                for (int i = 0; i < current; i++) {
-                    double d = voltage[i + jealous] - lord->ignominious_voltage[i];
-                    double w = (lord->ignominious_voltage[i] > 10.0) ? 13.0 : 1.0;
-                    new_sum += w * d * d;
-                }
-            }
-
-
-
-
-            if (pit && new_sum < sum_r_2){
-                lambda *= 1e-1;
-
-                if (lambda < 1e-6)
-                    lambda = 1e-6;
-                printf("  c = %.15le gNa = %.15le gK = %.15le gL = %.15le VNa = %.15le VK = %.15le VL = %.15le sn = %.15le sm = %.15le sh = %.15le\n",
-                       c, gNa, gK, gL, VNa, VK, VL, sn, sm, sh);
-
-
-
-
-
-            } else {
-                c = old_c;
-                gNa = old_gNa;
-                gK = old_gK;
-                gL = old_gL;
-                VNa = old_VNa;
-                VK = old_VK;
-                VL = old_VL;
-                sn = old_sn;
-                sm = old_sm;
-                sh = old_sh;
-
-
-                lambda *= 1e+1;
-                if (lambda > 1e6) {
-                    if (iteration < 24)
-                        iteration = 24;
-                    else if (iteration < 54)
-                        iteration = 54;
-                    else if (iteration < 89)
-                        iteration = 89;
-                    else if (iteration < 109)
-                        iteration = 109;
-                    else
-                        break;
-                }
-            }
         }
-        double *look_around_you = malloc((size_t) (data_count + wire) * sizeof(double));
-        p.ladder = 0;
-        p.Iext = -5.0;
-        t = -1.0;
-        x[0] = 0.0;
-        x[1] = 0.042;
-        x[2] = 0.608;
-        x[3] = 0.6;
-        int index2 = 0;
-        while (index2 < data_count + wire) {
-            if (t >= 400.0)
-                look_around_you[index2++] = -c - x[0];
-            rk4(solver, x, h, f, &p, &global);
-            t += h;
-        }
-
-
-
-        int new_top = exp_top;
-        for (int i = exp_top + 1; i < exp_top + wire - 1; i++) {
-            if (look_around_you[i] > -10.0 && look_around_you[i] >= look_around_you[i - 1] && look_around_you[i] >= look_around_you[i + 1]) {
-                new_top = i;
-                break;
-            }
-        }
-        int bottom = new_top - exp_top;
-
-
 
         t_end = 880.0;
         x[0] = 0.0;
@@ -805,20 +726,27 @@ int main(int argc, char *argv[]) {
         x[3] = 0.6;
         p.ladder = 0;
 
-        t = -1.0;
 
-        p.ladder = 0;
+
+
+
+
         FILE *rk4_1 = fopen("rk4.txt", "w");
-        if (rk4_1 != NULL) {
-            for (int i = 0; i < data_count; i++)
-                fprintf(rk4_1, "%.15le %.15le\n", lord->ignominious_time[i], look_around_you[i + bottom]);
-            fclose(rk4_1);
+        p.ladder = 0;
+        p.Iext = -5.0;
+        t = -0.31;
+        x[0] = 0.0; x[1] = 0.042; x[2] = 0.608; x[3] = 0.6;
+        while (t <= 880.0) {
+            if (t >= 400.0 && rk4_1 != NULL)
+                fprintf(rk4_1, "%.15le %.15le\n", t, -c - x[0]);
+            rk4(solver, x, h, f, &p, &global);
+            t += h;
         }
+        if (rk4_1 != NULL) fclose(rk4_1);
 
-
-        free(look_around_you);
-        free(voltage);
-        free(good_times);
-        free(r);
+    solver_free(solver_sens);
+    solver_free(solver);
+    lord_free(lord);
+    return 0;
     }
 }

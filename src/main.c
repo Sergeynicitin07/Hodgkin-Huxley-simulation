@@ -196,6 +196,7 @@ int solve_pile(int t, double A[10][10], double b[10], double delta[10]){
 
 
 int main(int argc, char *argv[]) {
+    double alpha = 0.0001;
 
 
     // int independence = 125001;
@@ -267,64 +268,8 @@ int main(int argc, char *argv[]) {
     }
     if (use_calculus == 2) {
 
-        p.not_today_count = 0;
 
 
-        for (int arg = 2; arg < argc; arg++) {
-
-            if (strcmp(argv[arg], "c") == 0) {
-                p.not_today[p.not_today_count++] = 0;
-            }
-            else if (strcmp(argv[arg], "gNa") == 0) {
-                p.not_today[p.not_today_count++] = 1;
-                count_N_T++;
-            }
-            else if (strcmp(argv[arg], "gK") == 0) {
-                p.not_today[p.not_today_count++] = 2;
-                count_N_T++;
-            }
-            else if (strcmp(argv[arg], "gL") == 0) {
-                p.not_today[p.not_today_count++] = 3;
-                count_N_T++;
-            }
-            else if (strcmp(argv[arg], "VNa") == 0) {
-                p.not_today[p.not_today_count++] = 4;
-                count_N_T++;
-            }
-            else if (strcmp(argv[arg], "VK") == 0) {
-                p.not_today[p.not_today_count++] = 5;
-                count_N_T++;
-            }
-            else if (strcmp(argv[arg], "VL") == 0) {
-                p.not_today[p.not_today_count++] = 6;
-                count_N_T++;
-            }
-            else if (strcmp(argv[arg], "sn") == 0) {
-                p.not_today[p.not_today_count++] = 7;
-                count_N_T++;
-            }
-            else if (strcmp(argv[arg], "sm") == 0) {
-                p.not_today[p.not_today_count++] = 8;
-                count_N_T++;
-            }
-            else if (strcmp(argv[arg], "sh") == 0) {
-                p.not_today[p.not_today_count++] = 9;
-                count_N_T++;
-            }
-        }
-
-        if (p.not_today_count == 0) {
-            p.not_today_count = 10;
-            count_N_T = 9;
-
-            for (int i = 0; i < 10; i++)
-                p.not_today[i] = i;
-        }
-
-        dim = 4 + count_N_T * 4;
-    }
-
-    /*
     if (argc > 2)
         c = atof(argv[2]);
 
@@ -350,11 +295,13 @@ int main(int argc, char *argv[]) {
         sm = atof(argv[10]);
     if (argc > 11)
         sh = atof(argv[11]);
+    if (argc > 11)
+        alpha = atof(argv[12]);
 
 
     p.not_today_count = 0;
 
-    for (int arg = 12; arg < argc; arg++) {
+    for (int arg = 13; arg < argc; arg++) {
 
         if (strcmp(argv[arg], "c") == 0) {
             p.not_today[p.not_today_count++] = 0;
@@ -406,7 +353,7 @@ int main(int argc, char *argv[]) {
     }
 
     dim = 4 + count_N_T * 4;
-}*/
+}
 
     Solver *solver_sens = solver_unit(dim);
 

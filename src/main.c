@@ -145,7 +145,7 @@ int solve_pile(int t, double A[10][10], double b[10], double delta[10]){
 
             if (i == j) {
 
-
+                if (!(sum > 0.0)) return 0;
                 L[i][j] = sqrt(sum);
 
             } else {
@@ -240,7 +240,7 @@ int main(int argc, char *argv[]) {
     double hk = 1e-1;
     double tol = 1e-1;
     int dim  = 4;
-    double c  = 5.050330493860655e+01;
+    double c  = 5.05e+01;
 
     double as = 1e-10;
     if (use_calculus == 1 || use_calculus == 0) {
@@ -295,7 +295,7 @@ int main(int argc, char *argv[]) {
         sm = atof(argv[10]);
     if (argc > 11)
         sh = atof(argv[11]);
-    if (argc > 11)
+    if (argc > 12)
         alpha = atof(argv[12]);
 
 
@@ -603,7 +603,10 @@ int main(int argc, char *argv[]) {
             printf("%d: sum_r_2 = %.15le\n", iteration, sum_r_2);
             printf("Root Mean Square Error  = %.15le\n", sqrt(sum_r_2 / index));
 
-            solve_pile(k, A, b, delta);
+            if (!solve_pile(k, A, b, delta)) {
+                printf("You look wrong.\n");
+                break;
+            }
 
 
 

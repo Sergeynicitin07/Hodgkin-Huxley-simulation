@@ -586,7 +586,7 @@ int main(int argc, char *argv[]) {
                 }
 
                 for (int g = 0; g < k; g++) {
-                    double w = (lord->ignominious_voltage[i] > 10.0) ? 99.0 : 1.0;
+                    double w = 1.0;
                     b[g] -= w * J[g] * r[i];
 
                     for (int j = 0; j < k; j++)
@@ -598,7 +598,7 @@ int main(int argc, char *argv[]) {
             sum_r_2 = 0.0;
 
             for (int i = 0; i < index; i++)
-                sum_r_2 += w * r[i] * r[i];
+                sum_r_2 += r[i] * r[i];
 
             printf("%d: sum_r_2 = %.15le\n", iteration, sum_r_2);
             printf("Root Mean Square Error  = %.15le\n", sqrt(sum_r_2 / index));

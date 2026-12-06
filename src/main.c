@@ -196,7 +196,7 @@ int solve_pile(int t, double A[10][10], double b[10], double delta[10]){
 
 
 int main(int argc, char *argv[]) {
-    double alpha = 0.001;
+    double alpha = 1.0;
 
 
     // int independence = 125001;
@@ -270,90 +270,87 @@ int main(int argc, char *argv[]) {
 
 
 
-    if (argc > 2)
-        c = atof(argv[2]);
+        if (argc > 2)
+            c = atof(argv[2]);
 
-    if (argc > 3)
-        gNa = atof(argv[3]);
+        if (argc > 3)
+            gNa = atof(argv[3]);
 
-    if (argc > 4)
-        gK = atof(argv[4]);
+        if (argc > 4)
+            gK = atof(argv[4]);
 
-    if (argc > 5)
-        gL = atof(argv[5]);
+        if (argc > 5)
+            gL = atof(argv[5]);
 
-    if (argc > 6)
-        VNa = atof(argv[6]);
-    if (argc > 7)
-        VK = atof(argv[7]);
-    if (argc > 8)
-        VL = atof(argv[8]);
+        if (argc > 6)
+            VNa = atof(argv[6]);
+        if (argc > 7)
+            VK = atof(argv[7]);
+        if (argc > 8)
+            VL = atof(argv[8]);
 
-    if (argc > 9)
-        sn = atof(argv[9]);
-    if (argc > 10)
-        sm = atof(argv[10]);
-    if (argc > 11)
-        sh = atof(argv[11]);
-    if (argc > 12)
-        alpha = atof(argv[12]);
+        if (argc > 9)
+            sn = atof(argv[9]);
+        if (argc > 10)
+            sm = atof(argv[10]);
+        if (argc > 11)
+            sh = atof(argv[11]);
+        if (argc > 12)
+            alpha = atof(argv[12]);
+        p.not_today_count = 0;
+
+        for (int arg = 13; arg < argc; arg++) {
+
+            if (strcmp(argv[arg], "c") == 0) {
+                p.not_today[p.not_today_count++] = 0;
+            }
+            else if (strcmp(argv[arg], "gNa") == 0) {
+                p.not_today[p.not_today_count++] = 1;
+                count_N_T++;
+            }
+            else if (strcmp(argv[arg], "gK") == 0) {
+                p.not_today[p.not_today_count++] = 2;
+                count_N_T++;
+            }
+            else if (strcmp(argv[arg], "gL") == 0) {
+                p.not_today[p.not_today_count++] = 3;
+                count_N_T++;
+            }
+            else if (strcmp(argv[arg], "VNa") == 0) {
+                p.not_today[p.not_today_count++] = 4;
+                count_N_T++;
+            }
+            else if (strcmp(argv[arg], "VK") == 0) {
+                p.not_today[p.not_today_count++] = 5;
+                count_N_T++;
+            }
+            else if (strcmp(argv[arg], "VL") == 0) {
+                p.not_today[p.not_today_count++] = 6;
+                count_N_T++;
+            }
+            else if (strcmp(argv[arg], "sn") == 0) {
+                p.not_today[p.not_today_count++] = 7;
+                count_N_T++;
+            }
+            else if (strcmp(argv[arg], "sm") == 0) {
+                p.not_today[p.not_today_count++] = 8;
+                count_N_T++;
+            }
+            else if (strcmp(argv[arg], "sh") == 0) {
+                p.not_today[p.not_today_count++] = 9;
+                count_N_T++;
+            }
+        }
 
 
-    p.not_today_count = 0;
-
-    for (int arg = 13; arg < argc; arg++) {
-
-        if (strcmp(argv[arg], "c") == 0) {
-            p.not_today[p.not_today_count++] = 0;
+        if (p.not_today_count == 0) {
+            p.not_today[0] = 0;
+            p.not_today[1] = 1;
+            p.not_today_count = 2;
+            count_N_T = 1;
         }
-        else if (strcmp(argv[arg], "gNa") == 0) {
-            p.not_today[p.not_today_count++] = 1;
-            count_N_T++;
-        }
-        else if (strcmp(argv[arg], "gK") == 0) {
-            p.not_today[p.not_today_count++] = 2;
-            count_N_T++;
-        }
-        else if (strcmp(argv[arg], "gL") == 0) {
-            p.not_today[p.not_today_count++] = 3;
-            count_N_T++;
-        }
-        else if (strcmp(argv[arg], "VNa") == 0) {
-            p.not_today[p.not_today_count++] = 4;
-            count_N_T++;
-        }
-        else if (strcmp(argv[arg], "VK") == 0) {
-            p.not_today[p.not_today_count++] = 5;
-            count_N_T++;
-        }
-        else if (strcmp(argv[arg], "VL") == 0) {
-            p.not_today[p.not_today_count++] = 6;
-            count_N_T++;
-        }
-        else if (strcmp(argv[arg], "sn") == 0) {
-            p.not_today[p.not_today_count++] = 7;
-            count_N_T++;
-        }
-        else if (strcmp(argv[arg], "sm") == 0) {
-            p.not_today[p.not_today_count++] = 8;
-            count_N_T++;
-        }
-        else if (strcmp(argv[arg], "sh") == 0) {
-            p.not_today[p.not_today_count++] = 9;
-            count_N_T++;
-        }
+        dim = 4 + count_N_T * 4;
     }
-
-    if (p.not_today_count == 0) {
-        p.not_today_count = 10;
-        count_N_T = 9;
-
-        for (int i = 0; i < 10; i++)
-            p.not_today[i] = i;
-    }
-
-    dim = 4 + count_N_T * 4;
-}
 
     Solver *solver_sens = solver_unit(dim);
 
@@ -693,9 +690,9 @@ int main(int argc, char *argv[]) {
         }
         if (rk4_1 != NULL) fclose(rk4_1);
 
-    solver_free(solver_sens);
-    solver_free(solver);
-    lord_free(lord);
-    return 0;
+        solver_free(solver_sens);
+        solver_free(solver);
+        lord_free(lord);
+        return 0;
     }
 }

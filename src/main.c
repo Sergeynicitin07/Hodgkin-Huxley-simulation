@@ -196,7 +196,7 @@ int solve_pile(int t, double A[10][10], double b[10], double delta[10]){
 
 
 int main(int argc, char *argv[]) {
-    double alpha = 0.0001;
+    double alpha = 0.001;
 
 
     // int independence = 125001;
@@ -445,7 +445,6 @@ int main(int argc, char *argv[]) {
         double *good_times = malloc(diam * data_count * sizeof(double));
         double *r = malloc(data_count * sizeof(double));
         double delta[10];
-        double alpha = 0.001;
 
         FILE *rk4_0 = fopen("rk4_0.txt", "w");
         p.ladder = 0;

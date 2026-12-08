@@ -196,7 +196,7 @@ int solve_pile(int t, double A[10][10], double b[10], double delta[10]){
 
 
 int main(int argc, char *argv[]) {
-    double alpha = 1.0;
+    double alpha = 0.01;
 
 
     // int independence = 125001;
@@ -224,7 +224,7 @@ int main(int argc, char *argv[]) {
     solver->Rtol[3] = 1e-15;
 
 
-    int gift = 7;
+    int gift = 101;
     Params p;
     p.ladder = 0;
 
@@ -240,7 +240,7 @@ int main(int argc, char *argv[]) {
     double hk = 1e-1;
     double tol = 1e-1;
     int dim  = 4;
-    double c  = 5.05e+01;
+    double c = 49.25;
 
     double as = 1e-10;
     if (use_calculus == 1 || use_calculus == 0) {
@@ -345,10 +345,17 @@ int main(int argc, char *argv[]) {
 
         if (p.not_today_count == 0) {
             p.not_today[0] = 0;
-            p.not_today[1] = 1;
-            p.not_today_count = 2;
-            count_N_T = 1;
+            p.not_today[1] = 2;
+            p.not_today[2] = 8;
+            p.not_today[3] = 9;
+            p.not_today[4] = 4;
+            p.not_today_count = 5;
+            count_N_T = 4;
         }
+
+
+
+
         dim = 4 + count_N_T * 4;
     }
 

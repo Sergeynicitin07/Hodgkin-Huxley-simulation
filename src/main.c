@@ -611,9 +611,44 @@ int main(int argc, char *argv[]) {
                 break;
             }
 
+            if (iteration == gift - 1) {
 
 
-            for (int i = 0; i < p.not_today_count; i++) {
+                printf("A:\n");
+                for (int i = 0; i < k; i++) {
+                    for (int j = 0; j < k; j++) {
+                        printf("%.15le ", A[i][j]);
+                    }
+                    printf("\n");
+                }
+                double a_mad_man_or_a_king[10][10] = {{0.0}};
+                double hostage[10] = {0.0};
+                double reign[10] = {0.0};
+                double reach = sum_r_2 / index;
+
+                for (int j = 0; j < k; j++) {
+                    for (int i = 0; i < k; i++)
+                        hostage[i] = (i == j) ? 1.0 : 0.0;
+                    solve_pile(k, A, hostage, reign);
+                    for (int i = 0; i < k; i++)
+                        a_mad_man_or_a_king[i][j] = reach * reign[i];
+                }
+                printf("cov:\n");
+                for (int i = 0; i < k; i++) {
+                    for (int j = 0; j < k; j++) {
+                        printf("%.15le ", a_mad_man_or_a_king[i][j]);
+                    }
+                    printf("\n");
+                }
+
+            }
+
+
+
+
+
+
+        for (int i = 0; i < p.not_today_count; i++) {
 
                 switch (p.not_today[i]) {
 

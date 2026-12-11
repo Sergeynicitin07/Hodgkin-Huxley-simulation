@@ -269,7 +269,6 @@ int main(int argc, char *argv[]) {
     if (use_calculus == 2) {
 
 
-
         if (argc > 2)
             c = atof(argv[2]);
 
@@ -298,50 +297,41 @@ int main(int argc, char *argv[]) {
         if (argc > 12)
             alpha = atof(argv[12]);
         p.not_today_count = 0;
-
-        for (int arg = 13; arg < argc; arg++) {
-
+        if (argc > 13)
+            gift = atoi(argv[13]);
+        p.not_today_count = 0;
+        for (int arg = 14; arg < argc; arg++) {
             if (strcmp(argv[arg], "c") == 0) {
                 p.not_today[p.not_today_count++] = 0;
-            }
-            else if (strcmp(argv[arg], "gNa") == 0) {
+            } else if (strcmp(argv[arg], "gNa") == 0) {
                 p.not_today[p.not_today_count++] = 1;
                 count_N_T++;
-            }
-            else if (strcmp(argv[arg], "gK") == 0) {
+            } else if (strcmp(argv[arg], "gK") == 0) {
                 p.not_today[p.not_today_count++] = 2;
                 count_N_T++;
-            }
-            else if (strcmp(argv[arg], "gL") == 0) {
+            } else if (strcmp(argv[arg], "gL") == 0) {
                 p.not_today[p.not_today_count++] = 3;
                 count_N_T++;
-            }
-            else if (strcmp(argv[arg], "VNa") == 0) {
+            } else if (strcmp(argv[arg], "VNa") == 0) {
                 p.not_today[p.not_today_count++] = 4;
                 count_N_T++;
-            }
-            else if (strcmp(argv[arg], "VK") == 0) {
+            } else if (strcmp(argv[arg], "VK") == 0) {
                 p.not_today[p.not_today_count++] = 5;
                 count_N_T++;
-            }
-            else if (strcmp(argv[arg], "VL") == 0) {
+            } else if (strcmp(argv[arg], "VL") == 0) {
                 p.not_today[p.not_today_count++] = 6;
                 count_N_T++;
-            }
-            else if (strcmp(argv[arg], "sn") == 0) {
+            } else if (strcmp(argv[arg], "sn") == 0) {
                 p.not_today[p.not_today_count++] = 7;
                 count_N_T++;
-            }
-            else if (strcmp(argv[arg], "sm") == 0) {
+            } else if (strcmp(argv[arg], "sm") == 0) {
                 p.not_today[p.not_today_count++] = 8;
                 count_N_T++;
-            }
-            else if (strcmp(argv[arg], "sh") == 0) {
+            } else if (strcmp(argv[arg], "sh") == 0) {
                 p.not_today[p.not_today_count++] = 9;
                 count_N_T++;
             }
         }
-
 
         if (p.not_today_count == 0) {
             p.not_today[0] = 0;
@@ -354,12 +344,11 @@ int main(int argc, char *argv[]) {
         }
 
 
-
-
         dim = 4 + count_N_T * 4;
     }
 
-    Solver *solver_sens = solver_unit(dim);
+
+        Solver *solver_sens = solver_unit(dim);
 
     for (int i = 0; i < dim; i++) {
         solver_sens->Atol[i] = 1e-12;
@@ -624,14 +613,13 @@ int main(int argc, char *argv[]) {
                 double a_mad_man_or_a_king[10][10] = {{0.0}};
                 double hostage[10] = {0.0};
                 double reign[10] = {0.0};
-                double reach = sum_r_2 / index;
 
                 for (int j = 0; j < k; j++) {
                     for (int i = 0; i < k; i++)
                         hostage[i] = (i == j) ? 1.0 : 0.0;
                     solve_pile(k, A, hostage, reign);
                     for (int i = 0; i < k; i++)
-                        a_mad_man_or_a_king[i][j] = reach * reign[i];
+                        a_mad_man_or_a_king[i][j] = reign[i];
                 }
                 printf("cov:\n");
                 for (int i = 0; i < k; i++) {
@@ -648,7 +636,7 @@ int main(int argc, char *argv[]) {
 
 
 
-        for (int i = 0; i < p.not_today_count; i++) {
+            for (int i = 0; i < p.not_today_count; i++) {
 
                 switch (p.not_today[i]) {
 
